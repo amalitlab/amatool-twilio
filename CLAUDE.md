@@ -42,7 +42,7 @@ No database, no Prisma, no migrations — nothing to set up.
   is possible, and an SMS send is non-idempotent — core's smsClient must
   NEVER auto-retry a send.
 - **All authorization happens in core.** Never add authorization, quota, or
-  rate-limit logic to this tool (cor:int:030:01 — Amalit-blind).
+  rate-limit logic to this tool (cor:int:030:01 — Hadron-blind).
 - **The upstream is fixed.** Caller-supplied URLs never reach a socket, so
   this tool carries no SSRF guard BY DESIGN — do not add caller-controlled
   destinations without adding the webfetch egress policy.
@@ -68,7 +68,7 @@ This tool has no memory of its own — work against the shared ones:
 
 - `hrn:mem:hadronmemory.com:dev` — findings, conventions, ops, `preflight`
 - `hrn:mem:hadronmemory.com:specs` — product specs (`cor:int:030` is the
-  capability-tool module; `cor:int:030:01` the Amalit-blind boundary)
+  capability-tool module; `cor:int:030:01` the Hadron-blind boundary)
 
 Query Amalit before reading code/design (`hadron_find_nodes` → `hadron_get_node`),
 and capture non-obvious findings as nodes the moment they emerge.
