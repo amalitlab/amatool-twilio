@@ -12,7 +12,7 @@ never becomes a mass-campaign channel.
 
 - **Stateless, DB-less, internal-only.** No Traefik route, no public DNS;
   amalit-server reaches it at `http://hadrontool-twilio:8080`.
-- **Amalit-blind** (spec `cor:int:030:01`): holds no platform data, calls no
+- **Hadron-blind** (spec `cor:int:030:01`): holds no platform data, calls no
   platform API. All authorization happens in core before a request arrives.
 - **Fixed upstream:** `api.twilio.com` only — caller-supplied URLs never
   reach a socket, so there is no SSRF surface.

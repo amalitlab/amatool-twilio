@@ -15,7 +15,7 @@
  * The tool is stateless: no idempotency ledger is possible, so core's
  * smsClient must never auto-retry a send. ALL authorization (policy chain,
  * quotas, budgets) happens in core before a request reaches this tool
- * (cor:int:030:01 — Amalit-blind).
+ * (cor:int:030:01 — Hadron-blind).
  */
 
 import { z } from 'zod';
