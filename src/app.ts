@@ -33,7 +33,7 @@ export function createApp(options: AppOptions = {}): Express {
 
   app.get('/info', auth, (_req, res) => {
     res.json({
-      name: 'hadrontool-twilio',
+      name: 'amatool-twilio',
       version: VERSION,
       operations: Object.keys(OPERATIONS),
       stateless: true,

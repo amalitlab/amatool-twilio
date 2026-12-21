@@ -1,14 +1,14 @@
 /**
- * The operation registry — the hadron-server contract surface.
+ * The operation registry — the amalit-server contract surface.
  *
  * `POST /ops/<operation>`; each operation has ONE zod schema (defineOp parses
  * before the handler runs — no shadow schema to drift from the declared
- * contract; the pattern is hadrontool-ms-exchange's via webfetch).
+ * contract; the pattern is amatool-ms-exchange's via webfetch).
  *
  * v1 operation: send-sms. Credential resolution is layered (spec 046's
  * platform-default / BYO-override shape): inline credentials on the request
  * win; otherwise the platform account from env; neither ⇒
- * provider_not_configured. hadron-server v1 never sends inline credentials —
+ * provider_not_configured. amalit-server v1 never sends inline credentials —
  * the field exists so the deferred org-scoped BYO registry lands with ZERO
  * tool changes.
  *

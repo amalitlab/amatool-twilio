@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-twilio",
+  "name": "@amalit/amatool-twilio",
   "version": "0.1.0",
-  "description": "Hadron Twilio tool — stateless microservice that sends SMS via the Twilio REST API on behalf of already-authorized hadron-server requests.",
+  "description": "Amalit Twilio tool — stateless microservice that sends SMS via the Twilio REST API on behalf of already-authorized amalit-server requests.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {

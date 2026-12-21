@@ -1,7 +1,7 @@
 /**
  * Typed error catalog — stable public surface.
  *
- * Codes are the PUBLIC contract: hadron-server's smsClient passes them
+ * Codes are the PUBLIC contract: amalit-server's smsClient passes them
  * through to GraphQL `extensions.smsErrorCode` / run-tool errors verbatim,
  * so their meanings must stay stable. New codes may be added; existing ones
  * never change meaning.

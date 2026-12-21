@@ -63,7 +63,7 @@ describe('auth gate', () => {
   it('/info advertises the operations with a valid bearer', async () => {
     const app = appWith(fakeDeps());
     const res = await request(app).get('/info').set('authorization', `Bearer ${TOKEN}`).expect(200);
-    expect(res.body.name).toBe('hadrontool-twilio');
+    expect(res.body.name).toBe('amatool-twilio');
     expect(res.body.operations).toEqual(['send-sms']);
     expect(res.body.stateless).toBe(true);
     // Reports the EFFECTIVE deps' platform account, not the env one.

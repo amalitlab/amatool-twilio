@@ -7,7 +7,7 @@ import { z } from 'zod';
  * misconfigured container fails fast instead of half-working.
  *
  * The Twilio platform credentials are deliberately OPTIONAL at boot
- * (hadrontool-google-cal posture): the tool starts and answers
+ * (amatool-google-cal posture): the tool starts and answers
  * `provider_not_configured` until they are set, so a staged deploy is
  * observable rather than a crash loop.
  */

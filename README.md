@@ -1,24 +1,24 @@
-# hadrontool-twilio
+# amatool-twilio
 
-Stateless SMS-sending capability tool for the [Hadron](https://hadronmemory.com)
+Stateless SMS-sending capability tool for the [Amalit](https://us.amalit.ai)
 platform. Gives headless LLM runs a governed way to send an outbound SMS via
 the Twilio REST API.
 
-**Intent:** internal/staff notification SMS. Hadron-server enforces daily
+**Intent:** internal/staff notification SMS. Amalit-server enforces daily
 quotas (`sms.send`) and the run policy chain (`tool.hadron_send_sms`) so this
 never becomes a mass-campaign channel.
 
 ## Architecture
 
 - **Stateless, DB-less, internal-only.** No Traefik route, no public DNS;
-  hadron-server reaches it at `http://hadrontool-twilio:8080`.
+  amalit-server reaches it at `http://hadrontool-twilio:8080`.
 - **Hadron-blind** (spec `cor:int:030:01`): holds no platform data, calls no
   platform API. All authorization happens in core before a request arrives.
 - **Fixed upstream:** `api.twilio.com` only — caller-supplied URLs never
   reach a socket, so there is no SSRF surface.
 - **Credential layering** (platform-default / BYO-override): the platform
   Twilio account lives in this tool's env (Doppler); a request may carry
-  inline credentials instead (the seam for Hadron's deferred org-scoped
+  inline credentials instead (the seam for Amalit's deferred org-scoped
   bring-your-own-Twilio registry). Neither ⇒ `provider_not_configured`.
 - **Non-idempotent sends:** no idempotency ledger exists; callers must never
   auto-retry a send.
@@ -50,7 +50,7 @@ Errors: `{"error": "<code>", "message": "…"}` with stable codes
 `provider_unauthorized` (502), `provider_rejected` (502, carries the Twilio
 error code, e.g. 21211 invalid To-number), `provider_rate_limited` (429),
 `upstream_unreachable` (502), `upstream_timeout` (504), `internal_error` (500).
-Codes are the public contract — hadron-server surfaces them verbatim.
+Codes are the public contract — amalit-server surfaces them verbatim.
 
 ## Configuration
 

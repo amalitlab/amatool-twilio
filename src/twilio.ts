@@ -23,7 +23,7 @@ import { logger } from './logger.js';
 export const TWILIO_API_BASE = 'https://api.twilio.com/2010-04-01';
 
 /**
- * Total time budget for the Twilio call — deliberately below hadron-server's
+ * Total time budget for the Twilio call — deliberately below amalit-server's
  * 30s client timeout so the typed `upstream_timeout` wins over core's
  * generic SMS_TOOL_UNREACHABLE.
  */
