@@ -1,8 +1,8 @@
-# Agent dev guide — hadrontool-twilio
+# Agent dev guide — amatool-twilio
 
-**hadrontool-twilio** is an independently-deployed, **stateless** SMS-sending
-capability tool for the Hadron platform: it lets headless LLM runs send an
-outbound SMS via the Twilio REST API. Core (hadron-server) keeps the
+**amatool-twilio** is an independently-deployed, **stateless** SMS-sending
+capability tool for the Amalit platform: it lets headless LLM runs send an
+outbound SMS via the Twilio REST API. Core (amalit-server) keeps the
 contract, identity, and ALL authorization — the policy chain
 (`tool.hadron_send_sms`), action budgets, and the `sms.send` daily quotas all
 run in core before a request reaches this tool. This tool executes the send
@@ -10,8 +10,8 @@ and nothing else.
 
 **Intent:** internal/staff notification SMS — not a mass-campaign tool. Not
 a hard rule; core's quotas are the enforcement. Sibling tools:
-`hadrontool-webfetch` (the template this repo copies) and
-`hadrontool-ms-exchange` (the `defineOp` ops-registry pattern).
+`amatool-webfetch` (the template this repo copies) and
+`amatool-ms-exchange` (the `defineOp` ops-registry pattern).
 
 ## Commands
 
@@ -42,7 +42,7 @@ No database, no Prisma, no migrations — nothing to set up.
   is possible, and an SMS send is non-idempotent — core's smsClient must
   NEVER auto-retry a send.
 - **All authorization happens in core.** Never add authorization, quota, or
-  rate-limit logic to this tool (cor:int:030:01 — Hadron-blind).
+  rate-limit logic to this tool (cor:int:030:01 — Amalit-blind).
 - **The upstream is fixed.** Caller-supplied URLs never reach a socket, so
   this tool carries no SSRF guard BY DESIGN — do not add caller-controlled
   destinations without adding the webfetch egress policy.
@@ -50,7 +50,7 @@ No database, no Prisma, no migrations — nothing to set up.
   statuses, durations only — never `to`, never `body`, never tokens), not
   into error bodies (zod messages don't echo values; Twilio messages are
   passed through bounded).
-- **Error codes are the public contract.** hadron-server passes `error`
+- **Error codes are the public contract.** amalit-server passes `error`
   through verbatim (`extensions.smsErrorCode`). Add codes; never change
   meanings. Catalog: `validation_error`, `provider_not_configured`,
   `provider_unauthorized`, `provider_rejected` (carries the Twilio error
@@ -62,13 +62,13 @@ No database, no Prisma, no migrations — nothing to set up.
   tool changes. Don't remove the seam.
 - **Agent-agnostic.** No agent names in `src/` (Constitution Invariant #14).
 
-## Use of Hadron
+## Use of Amalit
 
 This tool has no memory of its own — work against the shared ones:
 
 - `hrn:mem:hadronmemory.com:dev` — findings, conventions, ops, `preflight`
 - `hrn:mem:hadronmemory.com:specs` — product specs (`cor:int:030` is the
-  capability-tool module; `cor:int:030:01` the Hadron-blind boundary)
+  capability-tool module; `cor:int:030:01` the Amalit-blind boundary)
 
-Query Hadron before reading code/design (`hadron_find_nodes` → `hadron_get_node`),
+Query Amalit before reading code/design (`hadron_find_nodes` → `hadron_get_node`),
 and capture non-obvious findings as nodes the moment they emerge.
